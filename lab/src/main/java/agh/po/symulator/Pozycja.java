@@ -5,23 +5,58 @@ public class Pozycja {
     double x;
     double y;
 
-    void aktualizuj_pozycje(double deltaX, double deltaY){
+    public Pozycja(){
+        this.x = 1;
+        this.y = 1;
+    }
 
-        this.x = deltaX;
-        this.y = deltaY;
 
-        System.out.println("pozycja X:" + deltaX);
-        System.out.println("pozycja Y:" + deltaY);
-
+    public void aktualizuj_pozycje(double deltaX, double deltaY){
+        x = x+deltaX;
+        y = y+deltaY;
     }
 
     public double getX(){
+
         return x;
     }
 
     public double getY(){
+
         return y;
     }
+
+    public String getPozycja(){
+
+        String pozycja = "Aktualna pozycja: " + x + " " + y;
+        return pozycja;
+    }
+
+    public void przemiesc(int dt, int V, Pozycja cel){
+
+        double odleglosc = Math.sqrt(Math.pow(cel.x - x, 2) +
+                Math.pow(cel.y - y, 2));
+
+       if (V * dt >= odleglosc) {
+           x = cel.x;
+           y = cel.y;
+           return;
+       }
+
+       double dx = V * dt * (cel.x - x) /
+                odleglosc;
+       double dy = V * dt * (cel.y - y) /
+                odleglosc;
+
+       x=x+dx;
+       y=y+dy;
+
+    }
+
+
+
+
+
 
 
 

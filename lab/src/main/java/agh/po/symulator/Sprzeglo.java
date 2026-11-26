@@ -4,22 +4,25 @@ public class Sprzeglo extends Komponent {
 
     boolean stanSprzęgła;
 
-    public void sprzeglo_on(int stanSprzęgła){
-        stanSprzęgła = 1;
+    public Sprzeglo(){}
+
+    public Sprzeglo(String producent, String model){
+        super(producent, model);
     }
 
-    public void sprzeglo_off(int stanSprzęgła){
-        stanSprzęgła = 0;
+    public void wcisnij(){
+        stanSprzęgła = true;
+    }
+
+    public void zwolnij(){
+        stanSprzęgła = false;
+    }
+
+    public boolean get_stanSprzęgła(){
+        return stanSprzęgła;
     }
 
 
 
-    void wcisnij(){
-        sprzeglo_on();
-    }
 
-    void zwolnij(){
-        sprzeglo_off();
-
-    }
 }
