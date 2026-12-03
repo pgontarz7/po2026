@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- ===== Lewy panel: status + sterowanie ===== -->
+    <left>
+        <VBox prefWidth="330.0" spacing="8.0">
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+
+            <!-- Samochód -->
+            <TitledPane collapsible="false" text="Samochód">
+                <VBox spacing="8.0">
+                    <GridPane hgap="8.0" vgap="6.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <Label text="Model:" GridPane.rowIndex="1" />
+                        <TextField fx:id="modelTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Nr rejestracyjny:" GridPane.rowIndex="2" />
+                        <TextField fx:id="registrationTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Waga [kg]:" GridPane.rowIndex="3" />
+                        <TextField fx:id="weightTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label text="Prędkość [km/h]:" GridPane.rowIndex="4" />
+                        <TextField fx:id="speedTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <ChoiceBox prefHeight="65.0" prefWidth="150.0" GridPane.columnIndex="1" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                    <HBox spacing="8.0">
+                        <Button fx:id="turnOnButton" maxWidth="Infinity" text="Włącz" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="turnOffButton" maxWidth="Infinity" text="Wyłącz" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <!-- Silnik -->
+            <TitledPane collapsible="false" text="Silnik">
+                <VBox spacing="8.0">
+                    <GridPane hgap="8.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <Label text="Obroty [RPM]:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="rpmTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                    <HBox spacing="8.0">
+                        <Button fx:id="throttleUpButton" maxWidth="Infinity" text="Dodaj gazu" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="throttleDownButton" maxWidth="Infinity" text="Ujmij gazu" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <!-- Skrzynia biegów -->
+            <TitledPane collapsible="false" text="Skrzynia biegów">
+                <VBox spacing="8.0">
+                    <GridPane hgap="8.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <Label text="Bieg:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="gearTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                    <HBox spacing="8.0">
+                        <Button fx:id="gearUpButton" maxWidth="Infinity" text="Bieg w górę" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="gearDownButton" maxWidth="Infinity" text="Bieg w dół" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <!-- Sprzęgło -->
+            <TitledPane collapsible="false" text="Sprzęgło">
+                <VBox spacing="8.0">
+                    <GridPane hgap="8.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110.0" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <Label text="Stan:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="clutchTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                    <HBox spacing="8.0">
+                        <Button fx:id="clutchPressButton" maxWidth="Infinity" text="Wciśnij" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="clutchReleaseButton" maxWidth="Infinity" text="Zwolnij" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </left>
+   <top>
+        <Pane fx:id="mapPane" prefHeight="347.0" prefWidth="890.0" style="-fx-background-color: #4caf50; -fx-border-color: #2e7d32; -fx-border-width: 2;" BorderPane.alignment="CENTER">
+            <BorderPane.margin><Insets bottom="10" left="0" right="10" top="10" /></BorderPane.margin>
+
+            <!-- Ikona samochodu (kształty, bez pliku graficznego) -->
+            <Group fx:id="carIcon" layoutX="60.0" layoutY="60.0">
+                <Rectangle arcHeight="6" arcWidth="6" fill="#90caf9" height="14" stroke="#000000" width="30" x="14" y="0" />
+                <Circle centerX="14" centerY="34" fill="#212121" radius="7" />
+                <Circle centerX="46" centerY="34" fill="#212121" radius="7" />
+                <Rectangle arcHeight="8" arcWidth="8" fill="#d32f2f" height="22" layoutX="-1.0" layoutY="-1.0" stroke="#000000" width="60" x="0" y="10" />
+            </Group>
+        </Pane>
+   </top>
+</BorderPane>
