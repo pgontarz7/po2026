@@ -49,13 +49,13 @@ public class Samochod {
     }
 
 
-    void włącz(){
+    public void wlacz(){
 
         obj_silnik.uruchom();
         obj_skrzynia.aktualnyBieg=0;
     }
 
-    void wylacz(){
+    public void wylacz(){
 
         obj_silnik.wylacz();
     }

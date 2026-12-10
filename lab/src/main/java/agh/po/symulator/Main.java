@@ -4,7 +4,7 @@ public class Main {
     public static void main(String[] args) {
 
         Samochod auto = new Samochod();
-        auto.włącz();
+        auto.wlacz();
         auto.obj_sprzeglo.wcisnij();
 
         auto.obj_skrzynia.zwiekszBieg();
