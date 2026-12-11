@@ -2,7 +2,7 @@ package agh.po.symulator;
 
 public class SkrzyniaBiegow extends Komponent {
 
-    Sprzeglo sprzeglo2 = new Sprzeglo();
+    Sprzeglo sprzeglo =new Sprzeglo();
 
     int aktualnyBieg;
     final int iloscBiegow = 6;
@@ -24,7 +24,7 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public void zwiekszBieg(){
-        if(sprzeglo2.stanSprzęgła==false){
+        if(sprzeglo.stanSprzegla==false){
             throw new IllegalStateException("Nie mozna zmienic biegu ");
         }
         if(aktualnyBieg<iloscBiegow){
@@ -34,7 +34,7 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public void zmniejszBieg(){
-        if(!sprzeglo2.stanSprzęgła==false){
+        if(sprzeglo.stanSprzegla==false){
             throw new IllegalStateException("Nie mozna zmienic biegu ");
         }
         if(aktualnyBieg!=0){

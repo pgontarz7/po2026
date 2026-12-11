@@ -12,12 +12,12 @@ public class Komponent {
         this.model = model;
     }
 
-    public String get_producent(){
+    public String getProducent(){
 
         return producent;
     }
 
-    public String get_model(){
+    public String getModel(){
 
         return model;
 

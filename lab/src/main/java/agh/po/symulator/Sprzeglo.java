@@ -2,7 +2,7 @@ package agh.po.symulator;
 
 public class Sprzeglo extends Komponent {
 
-    boolean stanSprzęgła;
+    boolean stanSprzegla;
 
     public Sprzeglo(){}
 
@@ -11,15 +11,15 @@ public class Sprzeglo extends Komponent {
     }
 
     public void wcisnij(){
-        stanSprzęgła = true;
+        stanSprzegla = true;
     }
 
     public void zwolnij(){
-        stanSprzęgła = false;
+        stanSprzegla = false;
     }
 
-    public boolean get_stanSprzęgła(){
-        return stanSprzęgła;
+    public boolean getStanSprzegla(){
+        return stanSprzegla;
     }
 
 

@@ -2,62 +2,63 @@ package agh.po.symulator;
 
 public class Samochod {
 
-    Silnik obj_silnik;
-    SkrzyniaBiegow obj_skrzynia;
-    Sprzeglo obj_sprzeglo;
-    Pozycja obj_pozycja;
+    Silnik objSilnik;
+    SkrzyniaBiegow objSkrzynia;
+    Sprzeglo objSprzeglo;
+    Pozycja objPozycja;
 
     public Samochod(){
-        obj_silnik = new Silnik();
-        obj_skrzynia = new SkrzyniaBiegow();
-        obj_sprzeglo = new Sprzeglo();
-        obj_pozycja = new Pozycja();
-        obj_skrzynia.sprzeglo2 = obj_sprzeglo;
+        objSilnik = new Silnik();
+        objSkrzynia = new SkrzyniaBiegow();
+        objSprzeglo = new Sprzeglo();
+        objPozycja = new Pozycja();
+        objSkrzynia.sprzeglo = objSprzeglo;
     }
 
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Sprzeglo sprzeglo, Pozycja pozycja){
-        this.obj_silnik = silnik;
-        this.obj_skrzynia = skrzynia;
-        this.obj_sprzeglo = sprzeglo;
-        this.obj_pozycja = pozycja;
-        this.obj_skrzynia.sprzeglo2 = this.obj_sprzeglo;
+        this.objSilnik = silnik;
+        this.objSkrzynia = skrzynia;
+        this.objSprzeglo = sprzeglo;
+        this.objPozycja = pozycja;
+        this.objSkrzynia.sprzeglo = this.objSprzeglo;
     }
 
 
-    public void aktualny_stan_samochodu(){
+    public void aktualnyStanSamochodu(){
 
         System.out.println("AKTUALNY STAN SAMOCHODU: ");
-        System.out.println("aktualne obroty silnika: " + obj_silnik.get_obroty());
-        System.out.println("aktualny bieg: " + obj_skrzynia.getAktualnyBieg());
-        System.out.println("aktualny stan sprzegla:" + obj_sprzeglo.get_stanSprzęgła());
+        System.out.println("aktualne obroty silnika: " + objSilnik.getObroty());
+        System.out.println("aktualny bieg: " + objSkrzynia.getAktualnyBieg());
+        System.out.println("aktualny stan sprzegla:" + objSprzeglo.getStanSprzegla());
     }
 
     public void zwiekszPredkosc(){
-        obj_sprzeglo.wcisnij();
-        obj_skrzynia.zwiekszBieg();
-        obj_sprzeglo.zwolnij();
-        obj_silnik.zwiekszObroty();
+        objSprzeglo.wcisnij();
+        objSkrzynia.zwiekszBieg();
+        objSprzeglo.zwolnij();
+        objSilnik.zwiekszObroty();
     }
 
     public void zmniejszPredkosc(){
 
-        obj_sprzeglo.wcisnij();
-        obj_skrzynia.zmniejszBieg();
-        obj_sprzeglo.zwolnij();
-        obj_silnik.zmniejszObroty();
+        objSprzeglo.wcisnij();
+        objSkrzynia.zmniejszBieg();
+        objSprzeglo.zwolnij();
+        objSilnik.zmniejszObroty();
 
     }
 
 
     public void wlacz(){
 
-        obj_silnik.uruchom();
-        obj_skrzynia.aktualnyBieg=0;
+        objSilnik.uruchom();
+        objSkrzynia.aktualnyBieg=0;
     }
 
     public void wylacz(){
 
-        obj_silnik.wylacz();
+        objSilnik.wylacz();
+        objSkrzynia.aktualnyBieg=0;
     }
 
 

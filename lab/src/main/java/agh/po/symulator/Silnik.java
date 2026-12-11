@@ -5,31 +5,38 @@ public class Silnik extends Komponent {
     int maxObroty;
     int obroty;
 
-    public Silnik(){}
+    public Silnik(){
+        this.maxObroty = 6000;
+    }
 
     public Silnik(String producent, String model, int maxObroty){
         super(producent, model);
         this.maxObroty = maxObroty;
     }
 
-    public int get_maxObroty(){
+    public int getMaxObroty(){
 
         return maxObroty;
     }
 
-    public int get_obroty(){
+    public int getObroty(){
 
         return obroty;
     }
 
     public void zwiekszObroty(){
-
-        obroty = obroty +1000;
+        obroty = obroty + 1000;
+        if(obroty > maxObroty){
+            obroty = maxObroty;
+        }
     }
 
 
     public void zmniejszObroty(){
-        obroty = obroty -1000;
+        obroty = obroty - 1000;
+        if(obroty < 0){
+            obroty = 0;
+        }
     }
 
 

@@ -10,8 +10,13 @@ public class Pozycja {
         this.y = 1;
     }
 
+    public Pozycja(double x, double y){
+        this.x = x;
+        this.y = y;
+    }
 
-    public void aktualizuj_pozycje(double deltaX, double deltaY){
+
+    public void aktualizujPozycje(double deltaX, double deltaY){
         x = x+deltaX;
         y = y+deltaY;
     }
@@ -32,20 +37,20 @@ public class Pozycja {
         return pozycja;
     }
 
-    public void przemiesc(int dt, int V, Pozycja cel){
+    public void przemiesc(double dt, double predkosc, Pozycja cel){
 
         double odleglosc = Math.sqrt(Math.pow(cel.x - x, 2) +
                 Math.pow(cel.y - y, 2));
 
-       if (V * dt >= odleglosc) {
+       if (predkosc * dt >= odleglosc) {
            x = cel.x;
            y = cel.y;
            return;
        }
 
-       double dx = V * dt * (cel.x - x) /
+       double dx = predkosc * dt * (cel.x - x) /
                 odleglosc;
-       double dy = V * dt * (cel.y - y) /
+       double dy = predkosc * dt * (cel.y - y) /
                 odleglosc;
 
        x=x+dx;
