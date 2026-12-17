@@ -25,7 +25,7 @@ public class SkrzyniaBiegow extends Komponent {
 
     public void zwiekszBieg(){
         if(sprzeglo.stanSprzegla==false){
-            throw new IllegalStateException("Nie mozna zmienic biegu ");
+            throw new IllegalStateException("Nie można zmienić biegu – najpierw wciśnij sprzęgło");
         }
         if(aktualnyBieg<iloscBiegow){
             aktualnyBieg++;
@@ -35,7 +35,7 @@ public class SkrzyniaBiegow extends Komponent {
 
     public void zmniejszBieg(){
         if(sprzeglo.stanSprzegla==false){
-            throw new IllegalStateException("Nie mozna zmienic biegu ");
+            throw new IllegalStateException("Nie można zmienić biegu – najpierw wciśnij sprzęgło");
         }
         if(aktualnyBieg!=0){
             aktualnyBieg--;
