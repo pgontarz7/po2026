@@ -9,29 +9,29 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.image.ImageView;
+import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 
 
 public class SamochodController {
-    public ComboBox carComboBox;
-    public TextField modelTextField;
-    public TextField registrationTextField;
-    public TextField weightTextField;
-    public TextField speedTextField;
-    public Button turnOnButton;
-    public Button turnOffButton;
-    public TextField rpmTextField;
-    public Button throttleUpButton;
-    public Button throttleDownButton;
-    public TextField gearTextField;
-    public Button gearUpButton;
-    public Button gearDownButton;
-    public TextField clutchTextField;
-    public Button clutchPressButton;
-    public Button clutchReleaseButton;
-    public Pane mapPane;
-    public ImageView carImageView;
+    @FXML private ComboBox<Samochod> carComboBox;
+    @FXML private TextField modelTextField;
+    @FXML private TextField registrationTextField;
+    @FXML private TextField weightTextField;
+    @FXML private TextField speedTextField;
+    @FXML private Button turnOnButton;
+    @FXML private Button turnOffButton;
+    @FXML private TextField rpmTextField;
+    @FXML private Button throttleUpButton;
+    @FXML private Button throttleDownButton;
+    @FXML private TextField gearTextField;
+    @FXML private Button gearUpButton;
+    @FXML private Button gearDownButton;
+    @FXML private TextField clutchTextField;
+    @FXML private Button clutchPressButton;
+    @FXML private Button clutchReleaseButton;
+    @FXML private Pane mapPane;
+    @FXML private Group carIcon;
 
     private Samochod autoSkladane;
     private Silnik silnik;
@@ -50,42 +50,58 @@ public class SamochodController {
 
     @FXML
     private void onTurnOnButton() {
+        System.out.println("klik: wlacz");
         autoSkladane.wlacz();
     }
 
     @FXML
     private void onTurnOffButton() {
+        System.out.println("klik: wylacz");
         autoSkladane.wylacz();
     }
 
 
     @FXML
     private void onGearUpButton() {
-        skrzynia.zwiekszBieg();
+        System.out.println("klik: bieg w gore");
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (IllegalStateException e) {
+            System.out.println("Blad: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onGearDownButton() {
-        skrzynia.zmniejszBieg();
+        System.out.println("klik: bieg w dol");
+        try {
+            skrzynia.zmniejszBieg();
+        } catch (IllegalStateException e) {
+            System.out.println("Blad: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onThrottleUpButton() {
+        System.out.println("klik: dodaj gazu");
         silnik.zwiekszObroty();
     }
 
     @FXML
     private void onThrottleDownButton() {
+        System.out.println("klik: ujmij gazu");
         silnik.zmniejszObroty();
     }
 
     @FXML
     private void onClutchPressButton() {
+        System.out.println("klik: wcisnij sprzeglo");
         sprzeglo.wcisnij();
     }
 
     @FXML
     private void onClutchReleaseButton() {
+        System.out.println("klik: zwolnij sprzeglo");
         sprzeglo.zwolnij();
     }
 }

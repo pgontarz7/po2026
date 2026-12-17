@@ -4,6 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.shape.*?>
 
 <BorderPane prefHeight="600.0" prefWidth="900.0"
             fx:controller="agh.po.symulatorgui.SamochodController"
@@ -96,7 +98,12 @@
         <Pane fx:id="mapPane" style="-fx-background-color: #4caf50; -fx-border-color: #2e7d32; -fx-border-width: 2;">
             <BorderPane.margin><Insets bottom="10" left="0" right="10" top="10" /></BorderPane.margin>
 
-            <ImageView fx:id="carImageView" fitWidth="60.0" layoutX="60.0" layoutY="60.0" preserveRatio="true" />
+            <Group fx:id="carIcon" layoutX="60.0" layoutY="60.0">
+                <Rectangle arcHeight="6" arcWidth="6" fill="#90caf9" height="14" stroke="#000000" width="30" x="14" y="0" />
+                <Circle centerX="14" centerY="34" fill="#212121" radius="7" />
+                <Circle centerX="46" centerY="34" fill="#212121" radius="7" />
+                <Rectangle arcHeight="8" arcWidth="8" fill="#d32f2f" height="22" layoutX="-1.0" layoutY="-1.0" stroke="#000000" width="60" x="0" y="10" />
+            </Group>
         </Pane>
     </center>
 </BorderPane>

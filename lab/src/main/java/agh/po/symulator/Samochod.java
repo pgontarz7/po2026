@@ -24,6 +24,37 @@ public class Samochod {
     }
 
 
+    public Silnik getSilnik() {
+        return objSilnik;
+    }
+
+    public SkrzyniaBiegow getSkrzynia() {
+        return objSkrzynia;
+    }
+
+    public Sprzeglo getSprzeglo() {
+        return objSprzeglo;
+    }
+
+    public Pozycja getPozycja() {
+        return objPozycja;
+    }
+
+    // predkosc liczona z obrotow i biegu (przelicznik umowny)
+    public double getPredkosc() {
+        int bieg = objSkrzynia.getAktualnyBieg();
+        if (bieg == 0) {
+            return 0;
+        }
+        return objSilnik.getObroty() * bieg / 100.0;
+    }
+
+    // waga samochodu = suma wag komponentow
+    public double getWaga() {
+        return objSilnik.getWaga() + objSkrzynia.getWaga() + objSprzeglo.getWaga();
+    }
+
+
     public void aktualnyStanSamochodu(){
 
         System.out.println("AKTUALNY STAN SAMOCHODU: ");
